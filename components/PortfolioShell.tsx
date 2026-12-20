@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { projects, type Project } from "@/data/projects";
+import { useEffect, useState } from "react";
+import type { Project } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 import { About } from "./About";
 import { Achievements } from "./Achievements";
@@ -22,13 +22,6 @@ export function PortfolioShell() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
-
-  const handleSelectProjectSlug = useCallback((slug: string) => {
-    const found = projects.find((project) => project.slug === slug);
-    if (found) {
-      setSelectedProject(found);
-    }
-  }, []);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -58,7 +51,7 @@ export function PortfolioShell() {
       />
 
       <main id="main-content">
-        <Hero onSelectProjectSlug={handleSelectProjectSlug} />
+        <Hero />
         <About />
         <Projects onSelectProject={setSelectedProject} />
         <Timeline />

@@ -1,13 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { siteConfig } from "@/data/site";
-
-interface HeroProps {
-  onSelectProjectSlug: (slug: string) => void;
-}
 
 const statToneClasses = {
   ink: "text-ink",
@@ -15,14 +11,8 @@ const statToneClasses = {
   teal: "text-accent-2",
 } as const;
 
-export function Hero({ onSelectProjectSlug }: HeroProps) {
+export function Hero() {
   const { hero, features, links } = siteConfig;
-
-  const handleFeaturedClick = () => {
-    const workSection = document.getElementById("work");
-    workSection?.scrollIntoView({ behavior: "smooth" });
-    onSelectProjectSlug(hero.featuredProjectSlug);
-  };
 
   return (
     <section
@@ -89,22 +79,6 @@ export function Hero({ onSelectProjectSlug }: HeroProps) {
                 <span>Explore the work</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
-            </div>
-
-            {/* Featured project row */}
-            <div className="mt-7">
-              <button
-                type="button"
-                onClick={handleFeaturedClick}
-                className="group text-muted hover:text-ink inline-flex cursor-pointer items-center gap-3 text-left text-sm transition-colors"
-              >
-                <span className="bg-accent text-accent-ink inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-105">
-                  <Play className="ml-0.5 h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                </span>
-                <span className="group-hover:decoration-accent underline decoration-transparent underline-offset-4 transition-colors">
-                  {hero.featuredLineLabel}
-                </span>
-              </button>
             </div>
           </motion.div>
 

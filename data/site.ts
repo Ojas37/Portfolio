@@ -74,8 +74,6 @@ export const siteConfig = {
     subheadlineBefore: "I build LLM and RAG systems that are ",
     subheadlineHighlight: "measured, benchmarked, and actually deployed",
     subheadlineAfter: ".",
-    featuredLineLabel: "Currently building: multilingual voice RAG",
-    featuredProjectSlug: "voice-multilingual-rag",
     // Top-right floating status card.
     // Because the Subtle Startups internship ended in Jun 2026, defaulting to "Open to AI/ML roles".
     // Previous internship copy (swap back anytime):
