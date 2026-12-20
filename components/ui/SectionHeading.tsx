@@ -1,0 +1,46 @@
+"use client";
+
+import { motion } from "framer-motion";
+
+interface SectionHeadingProps {
+  eyebrow: string;
+  headingBefore: string;
+  headingItalic: string;
+  headingAfter?: string;
+  description?: string;
+  align?: "left" | "center";
+}
+
+export function SectionHeading({
+  eyebrow,
+  headingBefore,
+  headingItalic,
+  headingAfter = "",
+  description,
+  align = "left",
+}: SectionHeadingProps) {
+  const centered = align === "center";
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      className={`mb-12 md:mb-14 ${centered ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}`}
+    >
+      <p className="text-accent-text mb-3 inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.2em] uppercase">
+        <span className="bg-accent-2 inline-block h-1.5 w-1.5 rounded-full" aria-hidden="true" />
+        <span>{eyebrow}</span>
+      </p>
+      <h2 className="text-ink font-serif text-4xl leading-[0.98] tracking-[-0.02em] sm:text-5xl md:text-6xl">
+        {headingBefore}
+        <em className="text-accent italic">{headingItalic}</em>
+        {headingAfter}
+      </h2>
+      {description ? (
+        <p className="text-muted mt-4 text-base leading-relaxed sm:text-lg">{description}</p>
+      ) : null}
+    </motion.div>
+  );
+}
