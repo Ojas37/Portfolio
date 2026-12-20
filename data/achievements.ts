@@ -40,6 +40,12 @@ export const achievements: Achievement[] = [
     issuer: "SEED Hackathon",
   },
   {
+    id: "mastek-deep-blue-s10",
+    kind: "finalist",
+    title: "Semi-Finalist, Mastek Project Deep Blue (Season 10)",
+    issuer: "Mastek Project Deep Blue · Team Entry",
+  },
+  {
     id: "iitb-nec-2025",
     kind: "recognition",
     title: "Rank 45, National Entrepreneurship Challenge 2025",

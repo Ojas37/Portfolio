@@ -46,7 +46,7 @@ export function Projects({ onSelectProject }: ProjectsProps) {
         eyebrow="SELECTED WORK"
         headingBefore="Things I've "
         headingItalic="built"
-        description="12 projects across LLM & RAG pipelines, MCP/multi-agent systems, NLP, computer vision, applied ML, and shipped client web work—with measured metrics and transparent variance notes."
+        description="13 projects across LLM & RAG pipelines, MCP/multi-agent systems, NLP, computer vision, applied ML, and shipped client web work—with measured metrics and transparent variance notes."
       />
 
       {/* Filter pills */}
