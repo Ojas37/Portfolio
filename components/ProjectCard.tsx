@@ -28,13 +28,12 @@ export function ProjectCard({
 
   return (
     <motion.article
-      layout
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.48, delay, ease: "easeOut" }}
-      className={`glass-card group hover:border-border-strong flex h-full flex-col rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1 ${
-        featuredLayout ? "ring-accent/20 ring-1 sm:p-7" : "sm:p-6"
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.45, delay, ease: "easeOut" }}
+      className={`glass-card card-hover-lift group flex h-full min-w-0 flex-col rounded-3xl p-5 sm:p-6 ${
+        featuredLayout ? "ring-accent/20 ring-1 sm:p-7" : ""
       }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -50,8 +49,8 @@ export function ProjectCard({
       </div>
 
       <h3
-        className={`text-ink group-hover:text-accent-text mt-3.5 font-serif leading-[1.06] tracking-[-0.015em] transition-colors ${
-          featuredLayout ? "text-3xl sm:text-[34px]" : "text-2xl sm:text-[27px]"
+        className={`text-ink group-hover:text-accent-text mt-3.5 font-serif leading-[1.06] tracking-[-0.015em] break-words transition-colors ${
+          featuredLayout ? "text-2xl sm:text-[34px]" : "text-2xl sm:text-[27px]"
         }`}
       >
         <button
@@ -73,7 +72,9 @@ export function ProjectCard({
         </p>
       )}
 
-      <p className="text-muted mt-3 text-[14.5px] leading-relaxed">{project.oneLiner}</p>
+      <p className="text-muted mt-3 text-[14.5px] leading-relaxed break-words">
+        {project.oneLiner}
+      </p>
 
       {/* Prominent Headline Metrics */}
       <div className="mt-4 flex flex-wrap gap-1.5">
@@ -91,7 +92,7 @@ export function ProjectCard({
       {/* Stack tags */}
       <div className="mt-4 flex flex-wrap gap-1.5">
         {visibleStack.map((tech) => (
-          <Tag key={tech} className="text-[9.5px] tracking-[0.08em]">
+          <Tag key={tech} className="text-[9.5px] tracking-[0.08em] break-words">
             {tech}
           </Tag>
         ))}
@@ -100,13 +101,13 @@ export function ProjectCard({
         ) : null}
       </div>
 
-      {/* Actions */}
+      {/* Actions: >=44px tap targets, >=8px spacing */}
       <div className="mt-auto pt-5">
         <div className="border-border flex flex-wrap items-center gap-2 border-t pt-4">
           <button
             type="button"
             onClick={() => onOpen(project)}
-            className="bg-ink text-bg hover:bg-accent hover:text-accent-ink inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-4 font-mono text-[10.5px] font-medium tracking-[0.12em] uppercase transition-colors"
+            className="tap-feedback bg-ink text-bg hover:bg-accent hover:text-accent-ink inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full px-4 font-mono text-[10.5px] font-medium tracking-[0.12em] uppercase transition-colors"
           >
             <span>Details</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -117,7 +118,7 @@ export function ProjectCard({
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="border-border-strong bg-surface text-ink hover:border-accent hover:text-accent-text inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 font-mono text-[10.5px] font-medium tracking-[0.12em] uppercase transition-colors"
+              className="tap-feedback border-border-strong bg-surface text-ink hover:border-accent hover:text-accent-text inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3.5 font-mono text-[10.5px] font-medium tracking-[0.12em] uppercase transition-colors"
             >
               <GitHubIcon className="h-3.5 w-3.5" />
               <span>GitHub</span>
@@ -129,7 +130,7 @@ export function ProjectCard({
               href={project.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="border-accent/35 bg-accent-soft text-accent-text hover:bg-accent hover:text-accent-ink inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 font-mono text-[10.5px] font-medium tracking-[0.12em] uppercase transition-colors"
+              className="tap-feedback border-accent/35 bg-accent-soft text-accent-text hover:bg-accent hover:text-accent-ink inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3.5 font-mono text-[10.5px] font-medium tracking-[0.12em] uppercase transition-colors"
             >
               <span>Live Site</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

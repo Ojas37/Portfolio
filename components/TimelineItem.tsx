@@ -21,20 +21,21 @@ export function TimelineItem({ entry, delay = 0, onOpenCertificate }: TimelineIt
     <motion.li
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.55, delay, ease: "easeOut" }}
-      className="relative pl-9 sm:pl-12"
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.5, delay, ease: "easeOut" }}
+      className="relative pl-6 sm:pl-12"
     >
       {/* Vertical dot */}
       <span
         aria-hidden="true"
-        className={`border-bg absolute top-6 left-0 flex h-5 w-5 -translate-x-1/2 items-center justify-center rounded-full border-4 ${
+        className={`border-bg absolute top-6 left-0 flex h-4 w-4 -translate-x-1/2 items-center justify-center rounded-full border-[3px] sm:h-5 sm:w-5 sm:border-4 ${
           isEducation || isResearch ? "bg-accent-2" : "bg-accent"
         }`}
       />
 
-      <article className="glass-card hover:border-border-strong rounded-3xl p-6 transition-all duration-300 hover:-translate-y-0.5 sm:p-7">
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
+      <article className="glass-card card-hover-lift min-w-0 rounded-3xl p-5 sm:p-7">
+        {/* Mobile: dates sit cleanly above badges/title so content gets full width */}
+        <div className="flex flex-col-reverse gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-2">
             <Tag tone={isEducation || isResearch ? "teal" : "accent"}>
               {isEducation ? (
@@ -58,10 +59,10 @@ export function TimelineItem({ entry, delay = 0, onOpenCertificate }: TimelineIt
           </time>
         </div>
 
-        <h3 className="text-ink mt-4 font-serif text-2xl leading-tight tracking-[-0.015em] sm:text-3xl">
+        <h3 className="text-ink mt-4 font-serif text-2xl leading-tight tracking-[-0.015em] break-words sm:text-3xl">
           {entry.title}
         </h3>
-        <p className="text-accent-text mt-1 text-sm font-medium sm:text-[15px]">
+        <p className="text-accent-text mt-1 text-sm font-medium break-words sm:text-[15px]">
           {entry.organization}{" "}
           <span className="text-muted font-normal">· {entry.modeOrLocation}</span>
         </p>
@@ -70,7 +71,7 @@ export function TimelineItem({ entry, delay = 0, onOpenCertificate }: TimelineIt
           {entry.bullets.map((bullet) => (
             <li
               key={bullet}
-              className="text-muted flex gap-3 text-sm leading-relaxed sm:text-[15px]"
+              className="text-muted flex gap-3 text-sm leading-relaxed break-words sm:text-[15px]"
             >
               <span
                 className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${
@@ -78,7 +79,7 @@ export function TimelineItem({ entry, delay = 0, onOpenCertificate }: TimelineIt
                 }`}
                 aria-hidden="true"
               />
-              <span>{bullet}</span>
+              <span className="min-w-0">{bullet}</span>
             </li>
           ))}
         </ul>
@@ -96,7 +97,7 @@ export function TimelineItem({ entry, delay = 0, onOpenCertificate }: TimelineIt
                   date: entry.dates,
                 })
               }
-              className="border-border-strong bg-surface-strong text-ink hover:border-accent hover:text-accent-text inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border px-4 font-mono text-[10.5px] font-medium tracking-[0.12em] uppercase transition-colors"
+              className="tap-feedback border-border-strong bg-surface-strong text-ink hover:border-accent hover:text-accent-text inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border px-4 font-mono text-[10.5px] font-medium tracking-[0.12em] uppercase transition-colors"
             >
               <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>View certificate</span>

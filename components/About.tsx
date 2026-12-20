@@ -33,7 +33,7 @@ export function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6, delay: 0.08, ease: "easeOut" }}
-            className="border-border text-accent-text mt-6 border-l-2 pl-4 font-mono text-[11px] leading-relaxed tracking-[0.06em]"
+            className="border-border text-accent-text mt-6 border-l-2 pl-4 font-mono text-[11px] leading-relaxed tracking-[0.05em] break-words"
           >
             {siteConfig.credentialsStrip}
           </motion.p>
@@ -46,17 +46,17 @@ export function About() {
           transition={{ duration: 0.65, delay: 0.1, ease: "easeOut" }}
           className="flex flex-col gap-5 lg:col-span-5 lg:pt-8"
         >
-          {/* Quick-fact chips */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {/* Quick-fact chips: 1 col at 320px, 2 col at 360px+ */}
+          <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
             {siteConfig.quickFacts.map((fact) => (
               <div
                 key={fact.label}
-                className="glass-card rounded-2xl px-4 py-3.5 transition-transform duration-300 hover:-translate-y-0.5"
+                className="glass-card card-hover-lift min-w-0 rounded-2xl px-4 py-3.5"
               >
                 <p className="text-muted font-mono text-[10px] tracking-[0.18em] uppercase">
                   {fact.label}
                 </p>
-                <p className="text-ink mt-1 text-sm font-medium">{fact.value}</p>
+                <p className="text-ink mt-1 text-sm font-medium break-words">{fact.value}</p>
               </div>
             ))}
           </div>

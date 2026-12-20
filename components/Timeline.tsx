@@ -20,7 +20,7 @@ export function Timeline({ onOpenCertificate }: TimelineProps) {
         description="Accepted ANTIC-2026 research, two AI engineering internships delivering measurable workflow gains, and my B.E. in AI & Machine Learning."
       />
 
-      <div className="relative ml-2.5 sm:ml-4">
+      <div className="relative ml-2 sm:ml-4">
         {/* Continuous vertical line */}
         <div
           aria-hidden="true"

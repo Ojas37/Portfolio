@@ -61,7 +61,7 @@ export function Achievements({ onOpenCertificate }: AchievementsProps) {
         description="Verified credentials, competitions, and simulations—click any proof button to inspect the original certificate or issuer badge."
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3">
         {achievements.map((item, idx) => {
           const isTealKind =
             item.kind === "publication" || item.kind === "finalist" || item.kind === "recognition";
@@ -72,7 +72,7 @@ export function Achievements({ onOpenCertificate }: AchievementsProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: Math.min(idx * 0.04, 0.24), ease: "easeOut" }}
-              className={`glass-card flex h-full flex-col rounded-3xl p-6 transition-all duration-300 hover:-translate-y-0.5 ${
+              className={`glass-card card-hover-lift flex h-full min-w-0 flex-col rounded-3xl p-5 sm:p-6 ${
                 item.kind === "publication"
                   ? "border-accent-2/40 bg-accent-2-soft/45"
                   : item.highlight
@@ -126,7 +126,7 @@ export function Achievements({ onOpenCertificate }: AchievementsProps) {
                             date: item.date,
                           })
                         }
-                        className="border-border-strong bg-surface-strong text-ink hover:border-accent hover:text-accent-text inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 font-mono text-[10px] font-medium tracking-[0.12em] uppercase transition-colors"
+                        className="tap-feedback border-border-strong bg-surface-strong text-ink hover:border-accent hover:text-accent-text inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border px-4 font-mono text-[10.5px] font-medium tracking-[0.12em] uppercase transition-colors"
                       >
                         <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>View proof</span>
@@ -137,7 +137,7 @@ export function Achievements({ onOpenCertificate }: AchievementsProps) {
                         href={item.verifyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="border-accent-2/30 bg-accent-2-soft text-accent-2-text hover:border-accent-2 inline-flex h-8 items-center gap-1 rounded-full border px-3 font-mono text-[10px] font-medium tracking-[0.12em] uppercase transition-colors"
+                        className="tap-feedback border-accent-2/30 bg-accent-2-soft text-accent-2-text hover:border-accent-2 inline-flex min-h-[44px] items-center gap-1 rounded-full border px-4 font-mono text-[10.5px] font-medium tracking-[0.12em] uppercase transition-colors"
                       >
                         <span>Verify</span>
                         <ArrowUpRight className="h-3 w-3" aria-hidden="true" />

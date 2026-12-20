@@ -25,9 +25,9 @@ export function Leadership() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.55, delay: idx * 0.06, ease: "easeOut" }}
-            className="glass-card hover:border-border-strong rounded-3xl p-6 transition-all duration-300 hover:-translate-y-0.5 sm:p-8"
+            className="glass-card card-hover-lift min-w-0 rounded-3xl p-5 sm:p-8"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-col-reverse gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="bg-accent-soft text-accent-text border-accent/25 inline-flex h-10 w-10 items-center justify-center rounded-2xl border">
                   <Users className="h-5 w-5" aria-hidden="true" />
