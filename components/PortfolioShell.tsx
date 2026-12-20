@@ -1,24 +1,42 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import type { Project } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 import { About } from "./About";
 import { Achievements } from "./Achievements";
-import { AiAssistantPanel } from "./AiAssistantPanel";
 import { BackToTop } from "./BackToTop";
-import { CertificateLightbox, type CertificateProof } from "./CertificateLightbox";
-import { CommandPalette } from "./CommandPalette";
+import type { CertificateProof } from "./CertificateLightbox";
 import { Contact } from "./Contact";
 import { Footer } from "./Footer";
 import { Hero } from "./Hero";
 import { Leadership } from "./Leadership";
 import { Navbar } from "./Navbar";
-import { ProjectModal } from "./ProjectModal";
 import { Projects } from "./Projects";
 import { ScrollProgress } from "./ScrollProgress";
 import { Skills } from "./Skills";
 import { Timeline } from "./Timeline";
+
+const ProjectModal = dynamic(
+  () => import("./ProjectModal").then((mod) => ({ default: mod.ProjectModal })),
+  { ssr: false },
+);
+
+const CertificateLightbox = dynamic(
+  () => import("./CertificateLightbox").then((mod) => ({ default: mod.CertificateLightbox })),
+  { ssr: false },
+);
+
+const CommandPalette = dynamic(
+  () => import("./CommandPalette").then((mod) => ({ default: mod.CommandPalette })),
+  { ssr: false },
+);
+
+const AiAssistantPanel = dynamic(
+  () => import("./AiAssistantPanel").then((mod) => ({ default: mod.AiAssistantPanel })),
+  { ssr: false },
+);
 
 export function PortfolioShell() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);

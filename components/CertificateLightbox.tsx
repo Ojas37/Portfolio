@@ -31,8 +31,11 @@ export function CertificateLightbox({ certificate, onClose }: CertificateLightbo
     if (!certificate) return;
 
     previousFocusRef.current = document.activeElement as HTMLElement | null;
-    const originalOverflow = document.body.style.overflow;
+    const html = document.documentElement;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = html.style.overflow;
     document.body.style.overflow = "hidden";
+    html.style.overflow = "hidden";
 
     const focusTimer = window.setTimeout(() => {
       closeButtonRef.current?.focus();
@@ -68,7 +71,8 @@ export function CertificateLightbox({ certificate, onClose }: CertificateLightbo
     return () => {
       window.clearTimeout(focusTimer);
       window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = originalOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      html.style.overflow = prevHtmlOverflow;
       previousFocusRef.current?.focus();
     };
   }, [certificate, onClose]);
@@ -77,7 +81,7 @@ export function CertificateLightbox({ certificate, onClose }: CertificateLightbo
     <AnimatePresence>
       {certificate ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="certificate-lightbox-title"
@@ -89,30 +93,37 @@ export function CertificateLightbox({ certificate, onClose }: CertificateLightbo
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#14110e]/65 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#14110e]/70"
             aria-hidden="true"
           />
 
-          {/* Panel */}
+          {/* Full-screen on mobile, framed modal on sm+ */}
           <motion.div
             ref={dialogRef}
-            initial={{ opacity: 0, y: 16, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.98 }}
-            transition={{ duration: 0.24, ease: "easeOut" }}
-            className="border-border bg-surface-solid relative z-10 flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="border-border bg-surface-solid relative z-10 flex h-[100dvh] w-full max-w-4xl flex-col overflow-hidden rounded-none border-0 sm:h-auto sm:max-h-[92dvh] sm:rounded-3xl sm:border"
             style={{ boxShadow: "var(--shadow-soft)" }}
           >
-            {/* Header */}
-            <div className="border-border flex items-start justify-between gap-4 border-b px-5 py-4 sm:px-6">
+            {/* Sticky Header inside top safe area */}
+            <div
+              className="border-border flex items-start justify-between gap-3 border-b px-4 py-3 sm:px-6 sm:py-4"
+              style={{
+                paddingTop: "max(0.75rem, env(safe-area-inset-top))",
+                paddingLeft: "max(1rem, env(safe-area-inset-left))",
+                paddingRight: "max(1rem, env(safe-area-inset-right))",
+              }}
+            >
               <div className="min-w-0">
-                <p className="text-accent-text truncate font-mono text-[10px] font-medium tracking-[0.18em] uppercase">
+                <p className="text-accent-text truncate font-mono text-[10px] font-medium tracking-[0.16em] uppercase">
                   {certificate.issuer}
                   {certificate.date ? ` · ${certificate.date}` : ""}
                 </p>
                 <h3
                   id="certificate-lightbox-title"
-                  className="text-ink mt-1 font-serif text-xl leading-tight tracking-[-0.01em] sm:text-2xl"
+                  className="text-ink mt-1 font-serif text-xl leading-tight tracking-[-0.01em] break-words sm:text-2xl"
                 >
                   {certificate.title}
                 </h3>
@@ -123,14 +134,20 @@ export function CertificateLightbox({ certificate, onClose }: CertificateLightbo
                 type="button"
                 onClick={onClose}
                 aria-label="Close certificate preview"
-                className="border-border bg-surface text-ink hover:border-border-strong inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors"
+                className="tap-feedback border-border bg-surface text-ink hover:border-border-strong inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors"
               >
-                <X className="h-4 w-4" aria-hidden="true" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
-            {/* Preview Body */}
-            <div className="bg-bg-alt/60 flex min-h-0 flex-1 items-center justify-center overflow-auto p-3 sm:p-5">
+            {/* Pinch-zoom-friendly vertical-scroll Preview Body */}
+            <div
+              className="bg-bg-alt/60 flex min-h-0 flex-1 touch-auto justify-center overflow-auto overscroll-contain p-3 sm:p-5"
+              style={{
+                paddingLeft: "max(0.75rem, env(safe-area-inset-left))",
+                paddingRight: "max(0.75rem, env(safe-area-inset-right))",
+              }}
+            >
               {certificate.previewSrc ? (
                 <Image
                   src={certificate.previewSrc}
@@ -138,7 +155,7 @@ export function CertificateLightbox({ certificate, onClose }: CertificateLightbo
                   width={1400}
                   height={990}
                   unoptimized
-                  className="border-border max-h-[60dvh] w-auto max-w-full rounded-xl border bg-white object-contain shadow-sm"
+                  className="border-border my-auto h-auto w-full max-w-full rounded-xl border bg-white object-contain shadow-sm sm:max-h-[62dvh] sm:w-auto"
                 />
               ) : (
                 <div className="text-muted py-12 text-center text-sm">
@@ -147,40 +164,49 @@ export function CertificateLightbox({ certificate, onClose }: CertificateLightbo
               )}
             </div>
 
-            {/* Footer Actions */}
-            <div className="border-border flex flex-wrap items-center justify-between gap-2.5 border-t px-5 py-3.5 sm:px-6">
-              <div className="flex flex-wrap items-center gap-2">
-                <a
-                  href={certificate.proofUrl}
-                  download
-                  className="bg-ink text-bg hover:bg-accent hover:text-accent-ink inline-flex h-9 items-center gap-1.5 rounded-full px-4 font-mono text-[10.5px] font-medium tracking-[0.12em] uppercase transition-colors"
-                >
-                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Download PDF</span>
-                </a>
+            {/* Sticky Bottom Bar inside home-indicator safe area */}
+            <div
+              className="border-border bg-surface-solid border-t px-4 py-3 sm:px-6 sm:py-3.5"
+              style={{
+                paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))",
+                paddingLeft: "max(1rem, env(safe-area-inset-left))",
+                paddingRight: "max(1rem, env(safe-area-inset-right))",
+              }}
+            >
+              <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+                  <a
+                    href={certificate.proofUrl}
+                    download
+                    className="tap-feedback bg-ink text-bg hover:bg-accent hover:text-accent-ink inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-5 font-mono text-[10.5px] font-medium tracking-[0.12em] uppercase transition-colors sm:w-auto"
+                  >
+                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Download PDF</span>
+                  </a>
 
-                <a
-                  href={certificate.proofUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="border-border-strong bg-surface-strong text-ink hover:border-accent hover:text-accent-text inline-flex h-9 items-center gap-1.5 rounded-full border px-4 font-mono text-[10.5px] font-medium tracking-[0.12em] uppercase transition-colors"
-                >
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Open original</span>
-                </a>
+                  <a
+                    href={certificate.proofUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="tap-feedback border-border-strong bg-surface-strong text-ink hover:border-accent hover:text-accent-text inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border px-5 font-mono text-[10.5px] font-medium tracking-[0.12em] uppercase transition-colors sm:w-auto"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Open original</span>
+                  </a>
+                </div>
+
+                {certificate.verifyUrl ? (
+                  <a
+                    href={certificate.verifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="tap-feedback border-accent-2/30 bg-accent-2-soft text-accent-2-text hover:border-accent-2 inline-flex min-h-[44px] w-full items-center justify-center gap-1 rounded-full border px-5 font-mono text-[10.5px] font-medium tracking-[0.12em] uppercase transition-colors sm:w-auto"
+                  >
+                    <span>Verify issuer</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                ) : null}
               </div>
-
-              {certificate.verifyUrl ? (
-                <a
-                  href={certificate.verifyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="border-accent-2/30 bg-accent-2-soft text-accent-2-text hover:border-accent-2 inline-flex h-9 items-center gap-1 rounded-full border px-4 font-mono text-[10.5px] font-medium tracking-[0.12em] uppercase transition-colors"
-                >
-                  <span>Verify issuer</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              ) : null}
             </div>
           </motion.div>
         </div>
