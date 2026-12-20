@@ -74,7 +74,7 @@ export const projects: Project[] = [
     ],
     note: "Latency variance disclosed (20 queries: 10 EN, 5 HI, 5 MR with CUDA warm-up): local retrieval meets the 200 ms target at P50 (~125 ms, max ~311 ms), while remote stages exceed it (Sarvam STT P50 ~1,148 ms, LLM TTFT P50 ~624–901 ms, full text RAG P50 ~903–1,095 ms, voice E2E P50 ~2,050 ms).",
     featured: true,
-    github: "",
+    github: "https://github.com/Ojas37/voice-enabled-rag",
     demo: "",
   },
   {
@@ -110,7 +110,7 @@ export const projects: Project[] = [
       "Added privacy-safe email confirmations and automated verification, integrating the Resend HTTPS API outside SQLite locks (logging only SHA-256 hashes and masked addresses with rate limits) alongside pytest unit, concurrency, and HTTP transport test suites.",
     ],
     featured: true,
-    github: "",
+    github: "https://github.com/Ojas37/tripmcp",
     demo: "",
   },
   {
@@ -143,7 +143,7 @@ export const projects: Project[] = [
       "Engineered an async retrieval pipeline (SQLAlchemy + asyncpg) with local BAAI/bge-small-en-v1.5 (384-d) embeddings and UI-triggered HNSW parameter tuning (m, ef_construction) as background tasks.",
       "Automated FiQA ingestion and evaluation (MRR@10, Recall@10) with incremental PCA 2D embedding projection and a live WebSocket console streaming ingestion, PCA, and evaluation logs.",
     ],
-    github: "",
+    github: "https://github.com/Ojas37/RAG-Retrieval-Comparator",
     demo: "",
   },
   {
@@ -174,7 +174,7 @@ export const projects: Project[] = [
       "Fine-tuned a model to classify patient-reported symptoms and built FastAPI SSE streaming microservices with JWT authentication, CORS, and Sentence Transformer retrieval (<50 ms backend latency).",
       "Delivered a React 18 + Vite SPA with Recharts real-time vitals dashboards and jsPDF reports managing 30+ patient records; integrated Jan Aushadhi data with allergen cross-referencing for cost-aware, safer alternatives.",
     ],
-    github: "",
+    github: "https://github.com/Ojas37/MedPerplexity",
     demo: "",
   },
   {
@@ -223,7 +223,7 @@ export const projects: Project[] = [
       "Hardened the API with rate limiting, 10 MB size cap, format validation, temp-file cleanup, and support for up to 10 concurrent uploads (~500 MB baseline memory).",
     ],
     note: "Metrics reflect README-documented evaluation figures.",
-    github: "",
+    github: "https://github.com/Ojas37/Legal_AI_Analyzer",
     demo: "",
   },
   {
@@ -261,7 +261,7 @@ export const projects: Project[] = [
       "Supported offline speech (Whisper small STT, Google TTS, optional Bhashini API), BLE vitals integration (SpO2, temperature, heart rate), and Docker/GitHub Actions CI with conservative non-diagnostic safety guardrails.",
     ],
     note: "Verified outcome: Semi-Finalist in Mastek Project Deep Blue (Season 10). Earlier pitch targets and synthetic-data assumptions are intentionally excluded from achieved metrics.",
-    github: "",
+    github: "https://github.com/Ojas37/Arogya-Ai",
     demo: "",
   },
   {
@@ -289,7 +289,7 @@ export const projects: Project[] = [
       "Developed a full-stack driver-safety platform (Next.js 14, TypeScript, Flask, TensorFlow) integrating 3 deep-learning models (DeepFace 7-state emotion, 6DRepNet head pose, and OpenCV Eye Aspect Ratio drowsiness analysis) reaching 92%+ drowsiness-detection accuracy at <100 ms.",
       "Implemented a real-time multi-modal pipeline streaming predictions over WebSockets at 30+ FPS.",
     ],
-    github: "",
+    github: "https://github.com/Ojas37/DriveMate-ai",
     demo: "",
   },
   {
@@ -325,7 +325,7 @@ export const projects: Project[] = [
       "Trained an EfficientNet-B0 skin-disease classifier achieving 99.78% validation accuracy at epoch 6.",
     ],
     note: "Reported figure is validation accuracy (epoch 6), not held-out test accuracy.",
-    github: "",
+    github: "https://github.com/Ojas37/DermAI",
     demo: "",
   },
   {
