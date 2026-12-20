@@ -35,9 +35,6 @@ export const siteConfig = {
   },
   // TODO: Replace with your production domain (or set NEXT_PUBLIC_SITE_URL in Vercel env).
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://ojasneve.vercel.app",
-  // TODO: Add your Formspree endpoint URL here (or set NEXT_PUBLIC_FORMSPREE_ENDPOINT in Vercel env).
-  // Example: "https://formspree.io/f/abcdwxyz"
-  formspreeEndpoint: process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || "",
   // Feature flags
   features: {
     // Keep false until the backend LLM route handler is implemented and approved.
