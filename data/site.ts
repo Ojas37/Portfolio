@@ -42,10 +42,9 @@ export const siteConfig = {
   features: {
     // Keep false until the backend LLM route handler is implemented and approved.
     enableAI: false,
-    // TODO: Drop your portrait photo into /public/ojas.jpg and set hasPortrait to true.
-    hasPortrait: false,
+    hasPortrait: true,
     portraitSrc: "/ojas.jpg",
-    portraitAlt: "Portrait of Ojas Neve, AI/ML Engineer",
+    portraitAlt: "Ojas Neve speaking at the SIES GST podium",
   },
   // Tagline (primary draft)
   // Alternate 1: "AI/ML Engineer building measured, deployed LLM & RAG systems."

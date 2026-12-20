@@ -127,14 +127,20 @@ export function Hero({ onSelectProjectSlug }: HeroProps) {
               style={{ boxShadow: "var(--shadow-soft)" }}
             >
               {features.hasPortrait ? (
-                <Image
-                  src={features.portraitSrc}
-                  alt={features.portraitAlt}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 90vw, 420px"
-                  className="object-cover object-top"
-                />
+                <>
+                  <Image
+                    src={features.portraitSrc}
+                    alt={features.portraitAlt}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 90vw, 420px"
+                    className="object-cover object-[50%_58%]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#1c1713]/25 via-transparent to-transparent"
+                  />
+                </>
               ) : (
                 <div className="hero-glow from-bg-alt via-surface-solid to-bg flex h-full w-full flex-col items-center justify-center bg-gradient-to-br p-8 text-center">
                   <div className="border-border-strong bg-surface/80 flex h-28 w-28 items-center justify-center rounded-full border backdrop-blur-sm">
@@ -178,7 +184,7 @@ export function Hero({ onSelectProjectSlug }: HeroProps) {
             <motion.div
               animate={{ y: [0, 6, 0] }}
               transition={{ duration: 6.2, delay: 0.4, repeat: Infinity, ease: "easeInOut" }}
-              className="glass-floating absolute top-[38%] left-0 z-10 rounded-2xl px-4 py-3.5 sm:-left-4 lg:-left-6"
+              className="glass-floating absolute top-[52%] left-0 z-10 rounded-2xl px-4 py-3.5 sm:-left-4 lg:-left-6"
             >
               <p className="text-muted font-mono text-[9px] tracking-[0.15em] uppercase">
                 {hero.leftCard.caption}
