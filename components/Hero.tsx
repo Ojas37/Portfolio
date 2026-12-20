@@ -47,10 +47,10 @@ export function Hero({ onSelectProjectSlug }: HeroProps) {
               <span>{hero.eyebrow}</span>
             </p>
 
-            {/* Name: two lines, huge serif */}
-            <h1 className="text-ink font-serif text-[clamp(4.25rem,11vw,7.5rem)] leading-[0.88] tracking-[-0.03em]">
-              <span className="block">{siteConfig.firstName}</span>
-              <em className="text-accent block italic">{siteConfig.lastName}</em>
+            {/* Name: single line, huge serif */}
+            <h1 className="text-ink font-serif text-[clamp(3.4rem,8.5vw,6.5rem)] leading-[0.95] tracking-[-0.03em] sm:whitespace-nowrap">
+              {siteConfig.firstName}{" "}
+              <em className="text-accent italic">{siteConfig.lastName}</em>
             </h1>
 
             {/* Subheadline */}
