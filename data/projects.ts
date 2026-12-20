@@ -208,7 +208,6 @@ export const projects: Project[] = [
       "Trained and 5-fold cross-validated Ridge (MAE 7.94, RMSE 10.25, R² 0.955), Random Forest (6.71, 8.46, 0.969), and production XGBoost (MAE 5.75 µg/m³, RMSE 7.19, R² 0.978) with CPCB NAQI sub-index conversion, 95% confidence intervals, and TreeSHAP attributions.",
       "Shipped FastAPI /api/v1/ with Pydantic v2 schemas, thread-safe TTLCache, bounding-box raster slicing, and a React 19 + TypeScript + Leaflet dashboard labeling every value by provenance (Observed / Satellite Observed / AI Estimated / Derived Analysis), backed by 38/38 passing pytest tests.",
     ],
-    note: "5-fold CV metrics reflect documented repository evaluation; the README notes a demo dataset, so clarify dataset provenance before presenting as field-validated real-world accuracy.",
     github: "https://github.com/Ojas37/india-air-quality-intelligence",
     demo: "",
   },
