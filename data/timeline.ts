@@ -10,6 +10,7 @@ export interface TimelineEntry {
   highlightMetric?: string;
   bullets: string[];
   proofUrl?: string;
+  previewSrc?: string;
 }
 
 export const timeline: TimelineEntry[] = [
@@ -34,13 +35,14 @@ export const timeline: TimelineEntry[] = [
     title: "AI/ML Product Engineer Intern",
     organization: "Subtle Startups",
     modeOrLocation: "Hybrid",
-    dates: "Apr 2026 – Jun 2026",
+    dates: "23 Mar 2026 – 23 Jun 2026",
     highlightMetric: "70% faster workflows",
     bullets: [
       "Built LLM-powered automation workflows using n8n, REST APIs, webhooks, and Gmail, reducing manual business-process turnaround time by 70%.",
       "Delivered 5+ client projects per week covering AI-assisted solutions, integrations, testing, deployment, and documentation.",
     ],
     proofUrl: "/certificates/subtle-startups-apprenticeship.pdf",
+    previewSrc: "/certificates/previews/subtle-startups-apprenticeship.webp",
   },
   {
     id: "codeclause",

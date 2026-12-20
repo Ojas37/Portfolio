@@ -3,15 +3,17 @@
 import { Briefcase, FileCheck2, FlaskConical, GraduationCap } from "lucide-react";
 import { motion } from "framer-motion";
 import type { TimelineEntry } from "@/data/timeline";
+import type { CertificateProof } from "./CertificateLightbox";
 import { StatPill } from "./ui/StatPill";
 import { Tag } from "./ui/Tag";
 
 interface TimelineItemProps {
   entry: TimelineEntry;
   delay?: number;
+  onOpenCertificate: (certificate: CertificateProof) => void;
 }
 
-export function TimelineItem({ entry, delay = 0 }: TimelineItemProps) {
+export function TimelineItem({ entry, delay = 0, onOpenCertificate }: TimelineItemProps) {
   const isEducation = entry.kind === "education";
   const isResearch = entry.kind === "research";
 
@@ -83,15 +85,22 @@ export function TimelineItem({ entry, delay = 0 }: TimelineItemProps) {
 
         {entry.proofUrl ? (
           <div className="border-border mt-5 border-t pt-4">
-            <a
-              href={entry.proofUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border-border-strong bg-surface-strong text-ink hover:border-accent hover:text-accent-text inline-flex h-9 items-center gap-1.5 rounded-full border px-4 font-mono text-[10.5px] font-medium tracking-[0.12em] uppercase transition-colors"
+            <button
+              type="button"
+              onClick={() =>
+                onOpenCertificate({
+                  title: `${entry.title} — ${entry.organization}`,
+                  issuer: entry.organization,
+                  proofUrl: entry.proofUrl!,
+                  previewSrc: entry.previewSrc,
+                  date: entry.dates,
+                })
+              }
+              className="border-border-strong bg-surface-strong text-ink hover:border-accent hover:text-accent-text inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border px-4 font-mono text-[10.5px] font-medium tracking-[0.12em] uppercase transition-colors"
             >
               <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>View certificate</span>
-            </a>
+            </button>
           </div>
         ) : null}
       </article>

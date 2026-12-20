@@ -1,11 +1,16 @@
 "use client";
 
 import { timeline } from "@/data/timeline";
+import type { CertificateProof } from "./CertificateLightbox";
 import { TimelineItem } from "./TimelineItem";
 import { Section } from "./ui/Section";
 import { SectionHeading } from "./ui/SectionHeading";
 
-export function Timeline() {
+interface TimelineProps {
+  onOpenCertificate: (certificate: CertificateProof) => void;
+}
+
+export function Timeline({ onOpenCertificate }: TimelineProps) {
   return (
     <Section id="timeline" alt>
       <SectionHeading
@@ -24,7 +29,12 @@ export function Timeline() {
 
         <ol className="space-y-6 sm:space-y-7">
           {timeline.map((entry, idx) => (
-            <TimelineItem key={entry.id} entry={entry} delay={idx * 0.08} />
+            <TimelineItem
+              key={entry.id}
+              entry={entry}
+              delay={idx * 0.08}
+              onOpenCertificate={onOpenCertificate}
+            />
           ))}
         </ol>
       </div>

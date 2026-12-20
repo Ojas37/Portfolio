@@ -13,9 +13,14 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { achievements, type AchievementKind } from "@/data/achievements";
+import type { CertificateProof } from "./CertificateLightbox";
 import { Section } from "./ui/Section";
 import { SectionHeading } from "./ui/SectionHeading";
 import { Tag } from "./ui/Tag";
+
+interface AchievementsProps {
+  onOpenCertificate: (certificate: CertificateProof) => void;
+}
 
 function AchievementIcon({ kind }: { kind: AchievementKind }) {
   switch (kind) {
@@ -46,7 +51,7 @@ const kindLabel: Record<AchievementKind, string> = {
   appreciation: "Appreciation",
 };
 
-export function Achievements() {
+export function Achievements({ onOpenCertificate }: AchievementsProps) {
   return (
     <Section id="achievements" alt>
       <SectionHeading
@@ -109,15 +114,23 @@ export function Achievements() {
                 {item.proofUrl || item.verifyUrl ? (
                   <div className="border-border mt-3 flex flex-wrap items-center gap-2 border-t pt-3.5">
                     {item.proofUrl ? (
-                      <a
-                        href={item.proofUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="border-border-strong bg-surface-strong text-ink hover:border-accent hover:text-accent-text inline-flex h-8 items-center gap-1.5 rounded-full border px-3.5 font-mono text-[10px] font-medium tracking-[0.12em] uppercase transition-colors"
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onOpenCertificate({
+                            title: item.title,
+                            issuer: item.issuer,
+                            proofUrl: item.proofUrl!,
+                            previewSrc: item.previewSrc,
+                            verifyUrl: item.verifyUrl,
+                            date: item.date,
+                          })
+                        }
+                        className="border-border-strong bg-surface-strong text-ink hover:border-accent hover:text-accent-text inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 font-mono text-[10px] font-medium tracking-[0.12em] uppercase transition-colors"
                       >
                         <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>View proof</span>
-                      </a>
+                      </button>
                     ) : null}
                     {item.verifyUrl ? (
                       <a

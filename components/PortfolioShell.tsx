@@ -7,6 +7,7 @@ import { About } from "./About";
 import { Achievements } from "./Achievements";
 import { AiAssistantPanel } from "./AiAssistantPanel";
 import { BackToTop } from "./BackToTop";
+import { CertificateLightbox, type CertificateProof } from "./CertificateLightbox";
 import { CommandPalette } from "./CommandPalette";
 import { Contact } from "./Contact";
 import { Footer } from "./Footer";
@@ -21,6 +22,7 @@ import { Timeline } from "./Timeline";
 
 export function PortfolioShell() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedCertificate, setSelectedCertificate] = useState<CertificateProof | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
 
@@ -55,9 +57,9 @@ export function PortfolioShell() {
         <Hero />
         <About />
         <Projects onSelectProject={setSelectedProject} />
-        <Timeline />
+        <Timeline onOpenCertificate={setSelectedCertificate} />
         <Skills />
-        <Achievements />
+        <Achievements onOpenCertificate={setSelectedCertificate} />
         <Leadership />
         <Contact />
       </main>
@@ -66,6 +68,11 @@ export function PortfolioShell() {
       <BackToTop />
 
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+
+      <CertificateLightbox
+        certificate={selectedCertificate}
+        onClose={() => setSelectedCertificate(null)}
+      />
 
       <CommandPalette
         open={paletteOpen}
