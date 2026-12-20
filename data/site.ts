@@ -31,7 +31,7 @@ export const siteConfig = {
   links: {
     linkedin: "https://linkedin.com/in/ojasneve",
     github: "https://github.com/Ojas37",
-    resume: "/Ojas_Neve_Resume.pdf",
+    resume: "https://drive.google.com/file/d/1vvW6li4TT3eCQV2gIzfSY7nhtF5Y4jJ1/view?usp=sharing",
   },
   // TODO: Replace with your production domain (or set NEXT_PUBLIC_SITE_URL in Vercel env).
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://ojasneve.vercel.app",

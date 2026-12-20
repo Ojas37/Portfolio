@@ -39,7 +39,7 @@ npm start
 ## Placeholders Checklist (What to Fill In)
 
 - [ ] **Portrait photo:** Add `public/ojas.jpg` and set `features.hasPortrait: true` in `data/site.ts`.
-- [ ] **Résumé PDF:** Add `public/Ojas_Neve_Resume.pdf`.
+- [x] **Résumé link:** Points to Google Drive (`links.resume` in `data/site.ts`).
 - [ ] **Project links:** Fill in `github` and `demo` URLs inside `data/projects.ts` (buttons stay hidden while empty).
 - [ ] **Contact form endpoint:** Set `NEXT_PUBLIC_FORMSPREE_ENDPOINT` in `.env.local` / Vercel env (or `formspreeEndpoint` in `data/site.ts`).
 - [ ] **Canonical URL:** Set `NEXT_PUBLIC_SITE_URL` once deployed to your final domain.
