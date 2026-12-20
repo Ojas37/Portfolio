@@ -209,7 +209,7 @@ export const projects: Project[] = [
       "Shipped FastAPI /api/v1/ with Pydantic v2 schemas, thread-safe TTLCache, bounding-box raster slicing, and a React 19 + TypeScript + Leaflet dashboard labeling every value by provenance (Observed / Satellite Observed / AI Estimated / Derived Analysis), backed by 38/38 passing pytest tests.",
     ],
     note: "5-fold CV metrics reflect documented repository evaluation; the README notes a demo dataset, so clarify dataset provenance before presenting as field-validated real-world accuracy.",
-    github: "",
+    github: "https://github.com/Ojas37/india-air-quality-intelligence",
     demo: "",
   },
   {
