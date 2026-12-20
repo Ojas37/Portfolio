@@ -1,0 +1,43 @@
+export type AchievementKind = "win" | "finalist" | "certification";
+
+export interface Achievement {
+  id: string;
+  kind: AchievementKind;
+  title: string;
+  issuer: string;
+  highlight?: boolean;
+}
+
+export const achievements: Achievement[] = [
+  {
+    id: "connectblue-2026",
+    kind: "win",
+    title: "Winner, ConnectBlue Hackathon 2026",
+    issuer: "ConnectBlue Hackathon",
+    highlight: true,
+  },
+  {
+    id: "seed-hackathon",
+    kind: "finalist",
+    title: "Finalist, SEED Hackathon",
+    issuer: "SEED Hackathon",
+  },
+  {
+    id: "stanford-dl",
+    kind: "certification",
+    title: "Supervised Machine Learning",
+    issuer: "Stanford / DeepLearning.AI",
+  },
+  {
+    id: "aws-cloud",
+    kind: "certification",
+    title: "AWS Academy Graduate: Cloud Foundations",
+    issuer: "Amazon Web Services",
+  },
+  {
+    id: "kaggle-ml",
+    kind: "certification",
+    title: "Introduction to Machine Learning",
+    issuer: "Kaggle",
+  },
+];
