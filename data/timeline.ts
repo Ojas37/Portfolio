@@ -17,14 +17,14 @@ export const timeline: TimelineEntry[] = [
     kind: "research",
     title: "Online Adaptive GNN/HGNN Quantum Error Correction Decoder",
     organization: "ANTIC-2026 · IIIT Lucknow",
-    modeOrLocation: "Accepted Paper · Online Presentation (21–23 Dec 2026)",
+    modeOrLocation: "Accepted Paper",
     dates: "Dec 2026",
     highlightMetric: "90.89% balanced acc.",
     bullets: [
       "Research problem: decoding quantum error-correcting surface-code syndromes (Stim circuit-level noise simulation, code distances d = 3, 5, 7) under drifting hardware noise and adversarial perturbations via online adaptation without catastrophic forgetting.",
       "Modeled Tanner-graph representations with spatial-temporal GNN and HGNN decoders (GATv2 attention, GRU temporal modeling, and an equivariant HGNN variant) using continual learning with EWC and TAR.",
       "Evaluated robustness under adversarial syndrome noise and zero-shot generalization alongside MWPM and BP-OSD comparison decoders, tracking balanced accuracy and forgetting.",
-      "Achieved 90.89% balanced accuracy (reported as balanced accuracy, not plain accuracy); paper accepted at ANTIC-2026 (IIIT Lucknow, India; online presentation approved).",
+      "Achieved 90.89% balanced accuracy (reported as balanced accuracy, not plain accuracy); paper accepted at ANTIC-2026 (IIIT Lucknow, India).",
     ],
   },
   {
