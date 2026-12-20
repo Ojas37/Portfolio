@@ -37,14 +37,20 @@ export const achievements: Achievement[] = [
   {
     id: "seed-hackathon",
     kind: "finalist",
-    title: "Finalist, SEED Hackathon",
-    issuer: "SEED Hackathon",
+    title: "Finalist, SEED Hackathon 2026",
+    issuer: "George Washington University & Boston University (SEED)",
+    date: "Dec 9, 2026",
+    proofUrl: "/certificates/seed-hackathon-2026.pdf",
+    previewSrc: "/certificates/previews/seed-hackathon-2026.webp",
   },
   {
     id: "mastek-deep-blue-s10",
     kind: "finalist",
     title: "Semi-Finalist, Mastek Project Deep Blue (Season 10)",
     issuer: "Mastek Project Deep Blue · Team Entry",
+    date: "Nov 2024 – Mar 2025",
+    proofUrl: "/certificates/mastek-project-deep-blue-s10.pdf",
+    previewSrc: "/certificates/previews/mastek-project-deep-blue-s10.webp",
   },
   {
     id: "iitb-nec-2025",
