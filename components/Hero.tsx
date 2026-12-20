@@ -107,7 +107,7 @@ export function Hero() {
                     fill
                     priority
                     sizes="(max-width: 1024px) 90vw, 420px"
-                    className="object-cover object-[50%_58%]"
+                    className="object-cover object-[50%_58%] transition-[filter] duration-300 dark:brightness-[0.92] dark:contrast-[1.04]"
                   />
                   <div
                     aria-hidden="true"

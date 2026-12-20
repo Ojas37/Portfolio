@@ -8,6 +8,8 @@
   --surface: rgba(255, 255, 255, 0.55);
   --surface-strong: rgba(255, 255, 255, 0.78);
   --surface-solid: #faf5eb;
+  --floating-bg: rgba(250, 245, 235, 0.88);
+  --floating-border: rgba(28, 23, 19, 0.12);
   --ink: #1c1713;
   --muted: #61584f;
   --border: rgba(28, 23, 19, 0.1);
@@ -34,6 +36,8 @@
   --surface: rgba(255, 255, 255, 0.06);
   --surface-strong: rgba(255, 255, 255, 0.1);
   --surface-solid: #1f1a15;
+  --floating-bg: rgba(24, 20, 16, 0.9);
+  --floating-border: rgba(244, 236, 221, 0.18);
   --ink: #f4ecdd;
   --muted: #b8aea0;
   --border: rgba(244, 236, 221, 0.12);
@@ -119,10 +123,10 @@ body {
 }
 
 .glass-floating {
-  background-color: var(--surface-strong);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--border);
+  background-color: var(--floating-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--floating-border);
   box-shadow: var(--shadow-soft);
 }
 
