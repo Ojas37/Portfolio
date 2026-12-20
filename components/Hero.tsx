@@ -38,9 +38,8 @@ export function Hero() {
             </p>
 
             {/* Name: single line, huge serif */}
-            <h1 className="text-ink font-serif text-[clamp(3.4rem,8.5vw,6.5rem)] leading-[0.95] tracking-[-0.03em] sm:whitespace-nowrap">
-              {siteConfig.firstName}{" "}
-              <em className="text-accent italic">{siteConfig.lastName}</em>
+            <h1 className="text-ink font-serif text-[clamp(3.15rem,8.5vw,6.5rem)] leading-[0.95] tracking-[-0.03em] sm:whitespace-nowrap">
+              {siteConfig.firstName} <em className="text-accent italic">{siteConfig.lastName}</em>
             </h1>
 
             {/* Subheadline */}
@@ -140,7 +139,7 @@ export function Hero() {
             <motion.div
               animate={{ y: [0, -7, 0] }}
               transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
-              className="glass-floating absolute top-0 right-0 z-10 max-w-[230px] rounded-2xl px-4 py-3 sm:-right-2 lg:-right-4"
+              className="glass-floating absolute top-0 right-0 z-10 max-w-[195px] rounded-2xl px-3 py-2.5 sm:-right-2 sm:max-w-[230px] sm:px-4 sm:py-3 lg:-right-4"
             >
               <div className="flex items-center gap-2">
                 <span className="relative inline-flex h-2 w-2 shrink-0" aria-hidden="true">
@@ -158,13 +157,13 @@ export function Hero() {
             <motion.div
               animate={{ y: [0, 6, 0] }}
               transition={{ duration: 6.2, delay: 0.4, repeat: Infinity, ease: "easeInOut" }}
-              className="glass-floating absolute top-[52%] left-0 z-10 rounded-2xl px-4 py-3.5 sm:-left-4 lg:-left-6"
+              className="glass-floating absolute top-[46%] left-0 z-10 rounded-2xl px-3 py-2.5 sm:top-[52%] sm:-left-4 sm:px-4 sm:py-3.5 lg:-left-6"
             >
               <p className="text-muted font-mono text-[9px] tracking-[0.15em] uppercase">
                 {hero.leftCard.caption}
               </p>
               <div className="relative mt-1 inline-block">
-                <p className="text-ink font-serif text-4xl leading-none tracking-[-0.02em]">
+                <p className="text-ink font-serif text-3xl leading-none tracking-[-0.02em] sm:text-4xl">
                   {hero.leftCard.value}
                 </p>
                 <svg

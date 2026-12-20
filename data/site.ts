@@ -20,6 +20,14 @@ export interface NavLink {
   href: string;
 }
 
+/**
+ * Single source of truth for the résumé URL used by Navbar, Hero, Connect, and Command Palette.
+ * Drop your PDF at `public/Ojas_Neve_Resume.pdf` and swap this constant to `"/Ojas_Neve_Resume.pdf"`
+ * whenever you want to serve it directly from your site instead of Google Drive.
+ */
+export const RESUME_URL =
+  "https://drive.google.com/file/d/1vvW6li4TT3eCQV2gIzfSY7nhtF5Y4jJ1/view?usp=sharing";
+
 export const siteConfig = {
   name: "Ojas Neve",
   firstName: "Ojas",
@@ -31,7 +39,7 @@ export const siteConfig = {
   links: {
     linkedin: "https://linkedin.com/in/ojasneve",
     github: "https://github.com/Ojas37",
-    resume: "https://drive.google.com/file/d/1vvW6li4TT3eCQV2gIzfSY7nhtF5Y4jJ1/view?usp=sharing",
+    resume: RESUME_URL,
   },
   // TODO: Replace with your production domain (or set NEXT_PUBLIC_SITE_URL in Vercel env).
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://ojasneve.vercel.app",
@@ -100,9 +108,9 @@ export const siteConfig = {
     { label: "Stack", value: "Python · FastAPI · pgvector" },
   ] satisfies QuickFact[],
   currently: [
-    { label: "Building", value: "Multilingual voice RAG & retrieval benchmarks" },
-    { label: "Focus", value: "Production GenAI, guardrails & low-latency search" },
-    { label: "Open to", value: "AI/ML internships and full-time roles" },
+    { label: "Status", value: "Open to AI/ML roles" },
+    { label: "Focus", value: "Production GenAI, RAG evaluation & low-latency search" },
+    { label: "Research", value: "GNN/HGNN quantum error correction (ANTIC-2026)" },
   ] satisfies CurrentlyItem[],
   navLinks: [
     { id: "work", label: "WORK", href: "#work" },
