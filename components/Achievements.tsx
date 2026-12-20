@@ -1,6 +1,6 @@
 "use client";
 
-import { Award, BadgeCheck, BookOpen, Trophy } from "lucide-react";
+import { Award, BadgeCheck, BookOpen, Briefcase, Trophy } from "lucide-react";
 import { motion } from "framer-motion";
 import { achievements, type AchievementKind } from "@/data/achievements";
 import { Section } from "./ui/Section";
@@ -17,6 +17,9 @@ function AchievementIcon({ kind }: { kind: AchievementKind }) {
   if (kind === "finalist") {
     return <Award className="h-5 w-5" aria-hidden="true" />;
   }
+  if (kind === "simulation") {
+    return <Briefcase className="h-5 w-5" aria-hidden="true" />;
+  }
   return <BadgeCheck className="h-5 w-5" aria-hidden="true" />;
 }
 
@@ -25,6 +28,7 @@ const kindLabel: Record<AchievementKind, string> = {
   win: "Hackathon Win",
   finalist: "Finalist",
   certification: "Certification",
+  simulation: "Job Simulation",
 };
 
 export function Achievements() {
@@ -83,6 +87,11 @@ export function Achievements() {
               {item.title}
             </h3>
             <p className="text-muted mt-1.5 text-sm">{item.issuer}</p>
+            {item.date ? (
+              <p className="text-muted mt-auto pt-3 font-mono text-[10px] tracking-[0.14em] uppercase">
+                Completed · {item.date}
+              </p>
+            ) : null}
           </motion.article>
         ))}
       </div>
