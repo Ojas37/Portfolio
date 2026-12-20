@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ArrowUpRight, X } from "lucide-react";
-import { GitHubIcon } from "./ui/BrandIcons";
+import { ArrowUpRight, Info, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Project } from "@/data/projects";
+import { GitHubIcon } from "./ui/BrandIcons";
 import { StatPill } from "./ui/StatPill";
 import { Tag } from "./ui/Tag";
 
@@ -101,9 +101,15 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             style={{ boxShadow: "var(--shadow-soft)" }}
           >
             <div className="flex items-start justify-between gap-4">
-              <p className="text-accent-text font-mono text-[11px] font-medium tracking-[0.2em] uppercase">
-                PROJECT {project.index} · DEEP DIVE
-              </p>
+              <div>
+                <p className="text-accent-text font-mono text-[11px] font-medium tracking-[0.18em] uppercase">
+                  PROJECT {project.index} · {project.category}
+                </p>
+                <p className="text-muted mt-1 font-mono text-[10px] tracking-[0.14em] uppercase">
+                  {project.typeLabel}
+                  {project.timeline ? ` · ${project.timeline}` : ""}
+                </p>
+              </div>
               <button
                 ref={closeButtonRef}
                 type="button"
@@ -136,7 +142,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             {/* Architecture & results */}
             <div className="border-border mt-6 border-t pt-6">
               <h4 className="text-ink mb-3.5 font-mono text-[10px] font-semibold tracking-[0.2em] uppercase">
-                What was built & measured
+                Architecture & measured results
               </h4>
               <ul className="space-y-3">
                 {project.bullets.map((bullet) => (
@@ -153,6 +159,37 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 ))}
               </ul>
             </div>
+
+            {/* Challenges & Solutions */}
+            {project.challenges && project.challenges.length > 0 ? (
+              <div className="border-border mt-6 border-t pt-5">
+                <h4 className="text-ink mb-3 font-mono text-[10px] font-semibold tracking-[0.2em] uppercase">
+                  Challenges & solutions
+                </h4>
+                <ul className="space-y-2.5">
+                  {project.challenges.map((challenge) => (
+                    <li key={challenge} className="text-muted flex gap-3 text-sm leading-relaxed">
+                      <span
+                        className="bg-accent-2 mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
+                        aria-hidden="true"
+                      />
+                      <span>{challenge}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {/* Verification / transparency note */}
+            {project.note ? (
+              <div className="border-border bg-bg-alt/70 text-muted mt-6 flex items-start gap-2.5 rounded-2xl border px-4 py-3 text-xs leading-relaxed">
+                <Info
+                  className="text-accent-2-text mt-0.5 h-3.5 w-3.5 shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{project.note}</span>
+              </div>
+            ) : null}
 
             {/* Stack */}
             <div className="border-border mt-6 border-t pt-5">
@@ -185,16 +222,16 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bg-accent text-accent-ink hover:bg-accent-text inline-flex h-10 items-center gap-2 rounded-full px-5 font-mono text-[11px] font-medium tracking-[0.14em] uppercase transition-colors"
+                    className="bg-accent-btn text-accent-ink hover:bg-accent inline-flex h-10 items-center gap-2 rounded-full px-5 font-mono text-[11px] font-medium tracking-[0.14em] uppercase transition-colors"
                   >
-                    <span>Live Demo</span>
+                    <span>Visit Live Site</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 ) : null}
               </div>
             ) : (
               <p className="border-border text-muted mt-6 border-t pt-4 font-mono text-[10px] tracking-[0.12em] uppercase">
-                Repository and demo links will be published here soon.
+                Repository link will be published here soon.
               </p>
             )}
           </motion.div>
