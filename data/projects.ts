@@ -307,7 +307,7 @@ export const projects: Project[] = [
       "Built a real-time object-measurement system (YOLOv8, OpenCV, Python) using reference-object calibration (credit card) achieving >95% detection accuracy and <3% average dimensional error at 30 FPS and <150 ms latency on a single GPU.",
       "Shipped a Dockerized React + Flask/FastAPI application with image upload and automated GitHub Actions CI/CD.",
     ],
-    github: "",
+    github: "https://github.com/Ojas37/Dimension-Capture",
     demo: "",
   },
   {
@@ -343,7 +343,7 @@ export const projects: Project[] = [
       "Built a transformer-based semantic resume ranker (spaCy + OCR) matching candidate resumes against the 13,939-skill ESCO taxonomy with a Next.js/React UI and FastAPI backend.",
       "Extracted structured candidate profiles (name, email, education, skills, experience) and implemented a scoring algorithm for ranking.",
     ],
-    github: "",
+    github: "https://github.com/Ojas37/Resume_Ranking",
     demo: "",
   },
   {
@@ -361,7 +361,7 @@ export const projects: Project[] = [
       "Built an NLP/ML pipeline estimating Big Five personality traits from unstructured resumes using sentiment and linguistic features with a PyTorch model trained on the MBTI dataset (mbti_1.csv, processed to 148.61 MB).",
       "Engineered structured extraction of education, skills, and experience from resume text for automated candidate assessment (checkpoints stored outside GitHub).",
     ],
-    github: "",
+    github: "https://github.com/Ojas37/Personality_Prediction",
     demo: "",
   },
 ];

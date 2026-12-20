@@ -38,9 +38,9 @@ npm start
 
 ## Placeholders Checklist (What to Fill In)
 
-- [ ] **Portrait photo:** Add `public/ojas.jpg` and set `features.hasPortrait: true` in `data/site.ts`.
+- [x] **Portrait photo:** Added at `public/ojas.jpg` with `features.hasPortrait: true` in `data/site.ts`.
 - [x] **Résumé link:** Points to Google Drive (`links.resume` in `data/site.ts`).
-- [ ] **Project links:** Fill in `github` and `demo` URLs inside `data/projects.ts` (buttons stay hidden while empty).
+- [x] **Project links:** All 11 public GitHub links and the Custom Apparels live URL are populated in `data/projects.ts`.
 - [ ] **Contact form endpoint:** Set `NEXT_PUBLIC_FORMSPREE_ENDPOINT` in `.env.local` / Vercel env (or `formspreeEndpoint` in `data/site.ts`).
 - [ ] **Canonical URL:** Set `NEXT_PUBLIC_SITE_URL` once deployed to your final domain.
 - [ ] **Hero status card (optional):** Adjust `hero.statusCard` in `data/site.ts` whenever your role/status changes.
