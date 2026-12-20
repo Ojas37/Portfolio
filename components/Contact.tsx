@@ -58,7 +58,7 @@ export function Contact() {
   };
 
   return (
-    <Section id="connect">
+    <Section id="connect" alt>
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Left: Pitch + Direct Links */}
         <div className="lg:col-span-5">

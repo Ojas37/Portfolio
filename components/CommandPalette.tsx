@@ -106,6 +106,13 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
         action: () => goTo("achievements"),
       },
       {
+        id: "sec-leadership",
+        group: "Sections",
+        label: "Leadership & Responsibility",
+        hint: "#leadership",
+        action: () => goTo("leadership"),
+      },
+      {
         id: "sec-connect",
         group: "Sections",
         label: "Connect & Contact",

@@ -11,6 +11,7 @@ import { CommandPalette } from "./CommandPalette";
 import { Contact } from "./Contact";
 import { Footer } from "./Footer";
 import { Hero } from "./Hero";
+import { Leadership } from "./Leadership";
 import { Navbar } from "./Navbar";
 import { ProjectModal } from "./ProjectModal";
 import { Projects } from "./Projects";
@@ -57,6 +58,7 @@ export function PortfolioShell() {
         <Timeline />
         <Skills />
         <Achievements />
+        <Leadership />
         <Contact />
       </main>
 
