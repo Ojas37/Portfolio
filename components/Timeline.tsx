@@ -12,7 +12,7 @@ export function Timeline() {
         eyebrow="TIMELINE"
         headingBefore="Where I've "
         headingItalic="worked"
-        description="Two AI engineering internships delivering measurable workflow gains, alongside my B.E. in AI & Machine Learning."
+        description="Accepted ANTIC-2026 research, two AI engineering internships delivering measurable workflow gains, and my B.E. in AI & Machine Learning."
       />
 
       <div className="relative ml-2.5 sm:ml-4">

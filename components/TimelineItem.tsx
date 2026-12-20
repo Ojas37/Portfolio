@@ -1,6 +1,6 @@
 "use client";
 
-import { Briefcase, GraduationCap } from "lucide-react";
+import { Briefcase, FlaskConical, GraduationCap } from "lucide-react";
 import { motion } from "framer-motion";
 import type { TimelineEntry } from "@/data/timeline";
 import { StatPill } from "./ui/StatPill";
@@ -13,6 +13,7 @@ interface TimelineItemProps {
 
 export function TimelineItem({ entry, delay = 0 }: TimelineItemProps) {
   const isEducation = entry.kind === "education";
+  const isResearch = entry.kind === "research";
 
   return (
     <motion.li
@@ -26,23 +27,27 @@ export function TimelineItem({ entry, delay = 0 }: TimelineItemProps) {
       <span
         aria-hidden="true"
         className={`border-bg absolute top-6 left-0 flex h-5 w-5 -translate-x-1/2 items-center justify-center rounded-full border-4 ${
-          isEducation ? "bg-accent-2" : "bg-accent"
+          isEducation || isResearch ? "bg-accent-2" : "bg-accent"
         }`}
       />
 
       <article className="glass-card hover:border-border-strong rounded-3xl p-6 transition-all duration-300 hover:-translate-y-0.5 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-2">
-            <Tag tone={isEducation ? "teal" : "accent"}>
+            <Tag tone={isEducation || isResearch ? "teal" : "accent"}>
               {isEducation ? (
                 <GraduationCap className="mr-1.5 h-3 w-3" aria-hidden="true" />
+              ) : isResearch ? (
+                <FlaskConical className="mr-1.5 h-3 w-3" aria-hidden="true" />
               ) : (
                 <Briefcase className="mr-1.5 h-3 w-3" aria-hidden="true" />
               )}
-              {isEducation ? "Education" : "Experience"}
+              {isEducation ? "Education" : isResearch ? "Research" : "Experience"}
             </Tag>
             {entry.highlightMetric ? (
-              <StatPill tone={isEducation ? "teal" : "ink"}>{entry.highlightMetric}</StatPill>
+              <StatPill tone={isEducation || isResearch ? "teal" : "ink"}>
+                {entry.highlightMetric}
+              </StatPill>
             ) : null}
           </div>
 
@@ -67,7 +72,7 @@ export function TimelineItem({ entry, delay = 0 }: TimelineItemProps) {
             >
               <span
                 className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${
-                  isEducation ? "bg-accent-2" : "bg-accent"
+                  isEducation || isResearch ? "bg-accent-2" : "bg-accent"
                 }`}
                 aria-hidden="true"
               />

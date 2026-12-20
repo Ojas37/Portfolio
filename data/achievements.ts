@@ -1,4 +1,4 @@
-export type AchievementKind = "win" | "finalist" | "certification";
+export type AchievementKind = "publication" | "win" | "finalist" | "certification";
 
 export interface Achievement {
   id: string;
@@ -9,6 +9,13 @@ export interface Achievement {
 }
 
 export const achievements: Achievement[] = [
+  {
+    id: "antic-2026-paper",
+    kind: "publication",
+    title: "Accepted Paper, ANTIC-2026",
+    issuer: "IIIT Lucknow · 21–23 Dec 2026 (Online Presentation)",
+    highlight: true,
+  },
   {
     id: "connectblue-2026",
     kind: "win",

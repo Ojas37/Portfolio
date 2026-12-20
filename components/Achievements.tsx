@@ -1,6 +1,6 @@
 "use client";
 
-import { Award, BadgeCheck, Trophy } from "lucide-react";
+import { Award, BadgeCheck, BookOpen, Trophy } from "lucide-react";
 import { motion } from "framer-motion";
 import { achievements, type AchievementKind } from "@/data/achievements";
 import { Section } from "./ui/Section";
@@ -8,6 +8,9 @@ import { SectionHeading } from "./ui/SectionHeading";
 import { Tag } from "./ui/Tag";
 
 function AchievementIcon({ kind }: { kind: AchievementKind }) {
+  if (kind === "publication") {
+    return <BookOpen className="h-5 w-5" aria-hidden="true" />;
+  }
   if (kind === "win") {
     return <Trophy className="h-5 w-5" aria-hidden="true" />;
   }
@@ -18,6 +21,7 @@ function AchievementIcon({ kind }: { kind: AchievementKind }) {
 }
 
 const kindLabel: Record<AchievementKind, string> = {
+  publication: "Research Paper",
   win: "Hackathon Win",
   finalist: "Finalist",
   certification: "Certification",
@@ -41,22 +45,36 @@ export function Achievements() {
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.5, delay: idx * 0.05, ease: "easeOut" }}
             className={`glass-card flex flex-col rounded-3xl p-6 transition-all duration-300 hover:-translate-y-0.5 ${
-              item.highlight ? "border-accent/40 bg-accent-soft/50 sm:col-span-2 lg:col-span-1" : ""
+              item.kind === "publication"
+                ? "border-accent-2/40 bg-accent-2-soft/45"
+                : item.highlight
+                  ? "border-accent/40 bg-accent-soft/50"
+                  : ""
             }`}
           >
             <div className="flex items-center justify-between gap-3">
               <span
                 className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl border ${
-                  item.highlight
-                    ? "bg-accent text-accent-ink border-accent"
-                    : item.kind === "finalist"
-                      ? "bg-accent-2-soft text-accent-2-text border-accent-2/25"
-                      : "bg-surface-strong text-ink border-border"
+                  item.kind === "publication"
+                    ? "bg-accent-2 text-bg border-accent-2"
+                    : item.highlight
+                      ? "bg-accent text-accent-ink border-accent"
+                      : item.kind === "finalist"
+                        ? "bg-accent-2-soft text-accent-2-text border-accent-2/25"
+                        : "bg-surface-strong text-ink border-border"
                 }`}
               >
                 <AchievementIcon kind={item.kind} />
               </span>
-              <Tag tone={item.highlight ? "accent" : item.kind === "finalist" ? "teal" : "default"}>
+              <Tag
+                tone={
+                  item.kind === "publication" || item.kind === "finalist"
+                    ? "teal"
+                    : item.highlight
+                      ? "accent"
+                      : "default"
+                }
+              >
                 {kindLabel[item.kind]}
               </Tag>
             </div>
