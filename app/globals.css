@@ -86,6 +86,7 @@ html {
   scroll-behavior: smooth;
   background-color: var(--bg);
   color: var(--ink);
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -101,6 +102,11 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Visible accent focus ring for keyboard accessibility */
@@ -130,10 +136,115 @@ body {
   box-shadow: var(--shadow-soft);
 }
 
+/* Hover-only lift so touch devices never get stuck in hover state after tap */
+.card-hover-lift {
+  transition:
+    transform 240ms ease-out,
+    border-color 240ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-hover-lift:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+  }
+}
+
+.card-hover-lift:active {
+  transform: scale(0.995);
+}
+
+/* Press feedback for touch targets */
+.tap-feedback:active {
+  transform: scale(0.97);
+}
+
+/* Hide scrollbars cleanly for horizontal snap strips */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide keyboard-only hints on touch devices */
+@media (pointer: coarse) {
+  .hide-on-touch {
+    display: none;
+  }
+}
+
+/* Hide decorative scroll cue on short mobile screens */
+@media (max-height: 700px) {
+  .hide-on-short {
+    display: none;
+  }
+}
+
 .hero-glow {
   background:
     radial-gradient(60% 55% at 55% 45%, var(--glow-warm) 0%, transparent 72%),
     radial-gradient(48% 46% at 30% 72%, var(--glow-amber) 0%, transparent 74%);
+}
+
+@keyframes hero-float-a {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes hero-float-b {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+@media (min-width: 640px) {
+  @keyframes hero-float-a {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+
+  @keyframes hero-float-b {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(6px);
+    }
+  }
+}
+
+.animate-hero-float-a {
+  animation: hero-float-a 5.6s ease-in-out infinite;
+}
+
+.animate-hero-float-b {
+  animation: hero-float-b 6.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-float-a,
+  .animate-hero-float-b {
+    animation: none;
+    transform: none;
+  }
 }
 
 @keyframes scroll-line {

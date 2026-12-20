@@ -29,6 +29,7 @@ export const viewport: Viewport = {
   themeColor: "#F4ECDD",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 const baseUrl = siteConfig.siteUrl.replace(/\/$/, "");
