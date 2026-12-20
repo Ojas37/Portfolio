@@ -49,7 +49,7 @@ export const siteConfig = {
     enableAI: false,
     hasPortrait: true,
     portraitSrc: "/ojas.jpg",
-    portraitAlt: "Ojas Neve speaking at the SIES GST podium",
+    portraitAlt: "Ojas Neve standing in the SIES GST campus courtyard",
   },
   // Tagline (primary draft)
   // Alternate 1: "AI/ML Engineer building measured, deployed LLM & RAG systems."
