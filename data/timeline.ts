@@ -9,6 +9,7 @@ export interface TimelineEntry {
   dates: string;
   highlightMetric?: string;
   bullets: string[];
+  proofUrl?: string;
 }
 
 export const timeline: TimelineEntry[] = [
@@ -39,6 +40,7 @@ export const timeline: TimelineEntry[] = [
       "Built LLM-powered automation workflows using n8n, REST APIs, webhooks, and Gmail, reducing manual business-process turnaround time by 70%.",
       "Delivered 5+ client projects per week covering AI-assisted solutions, integrations, testing, deployment, and documentation.",
     ],
+    proofUrl: "/certificates/subtle-startups-apprenticeship.pdf",
   },
   {
     id: "codeclause",

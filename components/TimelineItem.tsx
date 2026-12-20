@@ -1,6 +1,6 @@
 "use client";
 
-import { Briefcase, FlaskConical, GraduationCap } from "lucide-react";
+import { Briefcase, FileCheck2, FlaskConical, GraduationCap } from "lucide-react";
 import { motion } from "framer-motion";
 import type { TimelineEntry } from "@/data/timeline";
 import { StatPill } from "./ui/StatPill";
@@ -80,6 +80,20 @@ export function TimelineItem({ entry, delay = 0 }: TimelineItemProps) {
             </li>
           ))}
         </ul>
+
+        {entry.proofUrl ? (
+          <div className="border-border mt-5 border-t pt-4">
+            <a
+              href={entry.proofUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border-border-strong bg-surface-strong text-ink hover:border-accent hover:text-accent-text inline-flex h-9 items-center gap-1.5 rounded-full border px-4 font-mono text-[10.5px] font-medium tracking-[0.12em] uppercase transition-colors"
+            >
+              <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>View certificate</span>
+            </a>
+          </div>
+        ) : null}
       </article>
     </motion.li>
   );

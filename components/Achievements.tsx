@@ -1,6 +1,16 @@
 "use client";
 
-import { Award, BadgeCheck, BookOpen, Briefcase, Trophy } from "lucide-react";
+import {
+  ArrowUpRight,
+  Award,
+  BadgeCheck,
+  BookOpen,
+  Briefcase,
+  FileCheck2,
+  HeartHandshake,
+  Medal,
+  Trophy,
+} from "lucide-react";
 import { motion } from "framer-motion";
 import { achievements, type AchievementKind } from "@/data/achievements";
 import { Section } from "./ui/Section";
@@ -8,27 +18,32 @@ import { SectionHeading } from "./ui/SectionHeading";
 import { Tag } from "./ui/Tag";
 
 function AchievementIcon({ kind }: { kind: AchievementKind }) {
-  if (kind === "publication") {
-    return <BookOpen className="h-5 w-5" aria-hidden="true" />;
+  switch (kind) {
+    case "publication":
+      return <BookOpen className="h-5 w-5" aria-hidden="true" />;
+    case "win":
+      return <Trophy className="h-5 w-5" aria-hidden="true" />;
+    case "finalist":
+      return <Award className="h-5 w-5" aria-hidden="true" />;
+    case "recognition":
+      return <Medal className="h-5 w-5" aria-hidden="true" />;
+    case "simulation":
+      return <Briefcase className="h-5 w-5" aria-hidden="true" />;
+    case "appreciation":
+      return <HeartHandshake className="h-5 w-5" aria-hidden="true" />;
+    default:
+      return <BadgeCheck className="h-5 w-5" aria-hidden="true" />;
   }
-  if (kind === "win") {
-    return <Trophy className="h-5 w-5" aria-hidden="true" />;
-  }
-  if (kind === "finalist") {
-    return <Award className="h-5 w-5" aria-hidden="true" />;
-  }
-  if (kind === "simulation") {
-    return <Briefcase className="h-5 w-5" aria-hidden="true" />;
-  }
-  return <BadgeCheck className="h-5 w-5" aria-hidden="true" />;
 }
 
 const kindLabel: Record<AchievementKind, string> = {
   publication: "Research Paper",
   win: "Hackathon Win",
   finalist: "Finalist",
+  recognition: "National Rank",
   certification: "Certification",
   simulation: "Job Simulation",
+  appreciation: "Appreciation",
 };
 
 export function Achievements() {
@@ -38,62 +53,89 @@ export function Achievements() {
         eyebrow="RECOGNITION & CREDENTIALS"
         headingBefore="Wins & "
         headingItalic="certifications"
+        description="Verified credentials, competitions, and simulations—click any proof button to inspect the original certificate or issuer badge."
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {achievements.map((item, idx) => (
-          <motion.article
-            key={item.id}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5, delay: idx * 0.05, ease: "easeOut" }}
-            className={`glass-card flex flex-col rounded-3xl p-6 transition-all duration-300 hover:-translate-y-0.5 ${
-              item.kind === "publication"
-                ? "border-accent-2/40 bg-accent-2-soft/45"
-                : item.highlight
-                  ? "border-accent/40 bg-accent-soft/50"
-                  : ""
-            }`}
-          >
-            <div className="flex items-center justify-between gap-3">
-              <span
-                className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl border ${
-                  item.kind === "publication"
-                    ? "bg-accent-2 text-bg border-accent-2"
-                    : item.highlight
-                      ? "bg-accent text-accent-ink border-accent"
-                      : item.kind === "finalist"
-                        ? "bg-accent-2-soft text-accent-2-text border-accent-2/25"
-                        : "bg-surface-strong text-ink border-border"
-                }`}
-              >
-                <AchievementIcon kind={item.kind} />
-              </span>
-              <Tag
-                tone={
-                  item.kind === "publication" || item.kind === "finalist"
-                    ? "teal"
-                    : item.highlight
-                      ? "accent"
-                      : "default"
-                }
-              >
-                {kindLabel[item.kind]}
-              </Tag>
-            </div>
+        {achievements.map((item, idx) => {
+          const isTealKind =
+            item.kind === "publication" || item.kind === "finalist" || item.kind === "recognition";
+          return (
+            <motion.article
+              key={item.id}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: Math.min(idx * 0.04, 0.24), ease: "easeOut" }}
+              className={`glass-card flex h-full flex-col rounded-3xl p-6 transition-all duration-300 hover:-translate-y-0.5 ${
+                item.kind === "publication"
+                  ? "border-accent-2/40 bg-accent-2-soft/45"
+                  : item.highlight
+                    ? "border-accent/40 bg-accent-soft/50"
+                    : ""
+              }`}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span
+                  className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl border ${
+                    item.kind === "publication"
+                      ? "bg-accent-2 text-bg border-accent-2"
+                      : item.highlight
+                        ? "bg-accent text-accent-ink border-accent"
+                        : isTealKind
+                          ? "bg-accent-2-soft text-accent-2-text border-accent-2/25"
+                          : "bg-surface-strong text-ink border-border"
+                  }`}
+                >
+                  <AchievementIcon kind={item.kind} />
+                </span>
+                <Tag tone={isTealKind ? "teal" : item.highlight ? "accent" : "default"}>
+                  {kindLabel[item.kind]}
+                </Tag>
+              </div>
 
-            <h3 className="text-ink mt-5 font-serif text-2xl leading-tight tracking-[-0.01em]">
-              {item.title}
-            </h3>
-            <p className="text-muted mt-1.5 text-sm">{item.issuer}</p>
-            {item.date ? (
-              <p className="text-muted mt-auto pt-3 font-mono text-[10px] tracking-[0.14em] uppercase">
-                Completed · {item.date}
-              </p>
-            ) : null}
-          </motion.article>
-        ))}
+              <h3 className="text-ink mt-5 font-serif text-2xl leading-tight tracking-[-0.01em]">
+                {item.title}
+              </h3>
+              <p className="text-muted mt-1.5 text-sm">{item.issuer}</p>
+
+              <div className="mt-auto pt-4">
+                {item.date ? (
+                  <p className="text-muted font-mono text-[10px] tracking-[0.14em] uppercase">
+                    Completed · {item.date}
+                  </p>
+                ) : null}
+
+                {item.proofUrl || item.verifyUrl ? (
+                  <div className="border-border mt-3 flex flex-wrap items-center gap-2 border-t pt-3.5">
+                    {item.proofUrl ? (
+                      <a
+                        href={item.proofUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="border-border-strong bg-surface-strong text-ink hover:border-accent hover:text-accent-text inline-flex h-8 items-center gap-1.5 rounded-full border px-3.5 font-mono text-[10px] font-medium tracking-[0.12em] uppercase transition-colors"
+                      >
+                        <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>View proof</span>
+                      </a>
+                    ) : null}
+                    {item.verifyUrl ? (
+                      <a
+                        href={item.verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="border-accent-2/30 bg-accent-2-soft text-accent-2-text hover:border-accent-2 inline-flex h-8 items-center gap-1 rounded-full border px-3 font-mono text-[10px] font-medium tracking-[0.12em] uppercase transition-colors"
+                      >
+                        <span>Verify</span>
+                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+            </motion.article>
+          );
+        })}
       </div>
     </Section>
   );
