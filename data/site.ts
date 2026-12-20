@@ -48,7 +48,7 @@ export const siteConfig = {
     // Keep false until the backend LLM route handler is implemented and approved.
     enableAI: false,
     hasPortrait: true,
-    portraitSrc: "/ojas.jpg",
+    portraitSrc: "/ojas-campus.jpg",
     portraitAlt: "Ojas Neve standing in the SIES GST campus courtyard",
   },
   // Tagline (primary draft)
